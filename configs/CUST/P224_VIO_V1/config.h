@@ -25,6 +25,24 @@
 #define SPI2_TX_DMA_OPT 14
 #define SPI2_RX_DMA_OPT 15
 
+// Onboard DPS310 and IST8310 share I2C4. Use standard mode for bring-up.
+#define I2C4_SCL_PIN PD12
+#define I2C4_SDA_PIN PD13
+#define I2C4_CLOCKSPEED 100
+#define USE_BARO
+#define USE_BARO_DPS310
+#define DEFAULT_BARO_DPS310
+#define DEFAULT_BARO_DEVICE BARO_DPS310
+#define BARO_I2C_INSTANCE I2CDEV_4
+#define DEFAULT_BARO_I2C_ADDRESS 0x76
+#define USE_MAG
+#define USE_MAG_IST8310
+#define MAG_I2C_INSTANCE I2CDEV_4
+#define MAG_I2C_ADDRESS 0x0E
+// BF inverts raw Y. This provisional alignment also inverts driver Y and Z,
+// matching the board's PX4 X-forward, Y-right, Z-down mapping. Verify on the bench.
+#define MAG_ALIGN CW180_DEG_FLIP
+
 // VBUS/PA9 is NOT connected. H743 VCP is supplied by the MCU target.
 #define USB_DETECT_PIN NONE
 #define UART2_TX_PIN PD5
@@ -68,4 +86,4 @@
 #define DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_OFF
 // Enable bidirectional mode only after ESC firmware and wiring are confirmed.
 #define DEFAULT_DSHOT_TELEMETRY DSHOT_TELEMETRY_OFF
-// BMI088, MAG, BARO, SD, passive beeper, WS2812 and MOTOR5..8 are deferred.
+// BMI088, SD, passive beeper, WS2812 and MOTOR5..8 are deferred.
